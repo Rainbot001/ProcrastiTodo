@@ -1,0 +1,21 @@
+ {
+   "expo": {
+     "name": "ProcrastiTodo",
+     "slug": "procrastitodo",
+     "version": "1.0.0",
+     "orientation": "portrait",
+     "icon": "./assets/icon.png",
+     "userInterfaceStyle": "light",
+     "splash": {
+       "backgroundColor": "#FF6B35"
+     },
+     "ios": {
+       "supportsTablet": true
+     },
+     "android": {
+       "adaptiveIcon": {
+         "backgroundColor": "#FF6B35"
+       }
+     }
+   }
+ }
