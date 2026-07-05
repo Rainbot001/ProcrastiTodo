@@ -1,0 +1,75 @@
+﻿import React, { useRef } from "react";
+import { View, Text, Animated, PanResponder, StyleSheet, TouchableOpacity } from "react-native";
+import { colors } from "../theme";
+
+var BW = 80;
+var SNAP = -50;
+
+export default function({ onDelete, children, style }) {
+  var dx = useRef(new Animated.Value(0)).current;
+  var open = useRef(false);
+
+  var close = () => {
+    open.current = false;
+    Animated.spring(dx, { toValue: 0, useNativeDriver: true, stiffness: 250, damping: 28, mass: 0.4 }).start();
+  };
+
+  var snap = () => {
+    open.current = true;
+    Animated.timing(dx, { toValue: -BW, duration: 160, useNativeDriver: true }).start();
+  };
+
+  var pan = useRef(PanResponder.create({
+    onStartShouldSetPanResponder: () => false,
+    onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 12 && Math.abs(g.dx) > Math.abs(g.dy) * 2,
+    onPanResponderGrant: () => { if (open.current) dx.setOffset(-BW); },
+    onPanResponderMove: (_, g) => {
+      var base = open.current ? -BW : 0;
+      var raw = g.dx + base;
+      if (raw < -BW) {
+        // Past button edge: rubber band tightly
+        dx.setValue(-BW + (raw + BW) * 0.12);
+      } else if (raw > 6) {
+        // Going right: resistance
+        dx.setValue(raw * 0.25);
+      } else {
+        dx.setValue(raw);
+      }
+    },
+    onPanResponderRelease: (_, g) => {
+      var base = open.current ? -BW : 0;
+      var raw = g.dx + base;
+      if (raw < SNAP && !open.current) snap();
+      else if (raw > -BW + 30 && open.current) close();
+      else if (open.current) snap();
+      else close();
+    },
+  })).current;
+
+  var doDelete = () => {
+    Animated.timing(dx, { toValue: -500, duration: 280, useNativeDriver: true }).start(() => {
+      onDelete && onDelete();
+      close();
+    });
+  };
+
+  return (
+    <View style={[s.o, style]}>
+      <View style={s.c}>
+        <TouchableOpacity style={s.btn} onPress={doDelete} activeOpacity={0.85}>
+          <Text style={s.txt}>{'鍒犻櫎'}</Text>
+        </TouchableOpacity>
+        <Animated.View style={{ transform: [{ translateX: dx }] }} {...pan.panHandlers}>
+          {children}
+        </Animated.View>
+      </View>
+    </View>
+  );
+}
+
+var s = StyleSheet.create({
+  o: { borderRadius: 16 },
+  c: { borderRadius: 16, overflow: 'hidden', position: 'relative' },
+  btn: { position: 'absolute', right: 0, top: 0, bottom: 0, width: BW, backgroundColor: colors.danger, justifyContent: 'center', alignItems: 'center' },
+  txt: { color: '#fff', fontSize: 14, fontWeight: '700' },
+});

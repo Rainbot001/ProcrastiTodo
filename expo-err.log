@@ -1,0 +1,6 @@
+The following packages should be updated for best compatibility with the installed expo version:
+  expo-haptics@57.0.0 - expected version: ~15.0.8
+  expo-image-picker@16.0.6 - expected version: ~17.0.11
+  expo-print@57.0.0 - expected version: ~15.0.8
+  expo-sharing@57.0.2 - expected version: ~14.0.8
+Your project may not work correctly until you install the expected versions of the packages.

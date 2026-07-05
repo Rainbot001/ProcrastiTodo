@@ -1,0 +1,1 @@
+require("qrcode").toFile("C:/Users/93537/Documents/Codex/2026-07-05/ps-c-users-93537-desktop-node-2/outputs/expo_final.png","exp://192.168.0.101:8104",{width:500,margin:2},function(e){if(e)console.error(e);else console.log("OK")});

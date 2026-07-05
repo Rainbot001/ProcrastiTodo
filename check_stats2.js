@@ -1,0 +1,1 @@
+const fs=require('fs');const c=fs.readFileSync('C:/Users/93537/Documents/Codex/2026-07-05/ps-c-users-93537-desktop-node-2/ProcrastiTodo/src/components/StatsView.js','utf8');const checks=['年','月','日','已完成','待完成','总计','数据','任务'];checks.forEach(function(k){console.log(k+':',c.includes(k))});

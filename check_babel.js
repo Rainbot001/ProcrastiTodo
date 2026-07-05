@@ -1,0 +1,1 @@
+try{console.log(require.resolve('babel-preset-expo'))}catch(e){console.log('ERROR: '+e.message)}

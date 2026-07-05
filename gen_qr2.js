@@ -1,0 +1,1 @@
+require('qrcode').toFile('C:/Users/93537/Documents/Codex/2026-07-05/ps-c-users-93537-desktop-node-2/outputs/expo_final_qr.png','exp://zbapn68-anonymous-8090.exp.direct',{width:500,margin:2},function(e){if(e)console.error(e);else console.log('QR generated')});
